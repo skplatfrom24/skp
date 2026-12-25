@@ -25,6 +25,7 @@ body {
 
 button, input, textarea { font: inherit; }
 button { color: inherit; }
+button:disabled { cursor: not-allowed; opacity: 1; }
 button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #a24bf1; outline-offset: 3px; }
 
 .app-shell {
@@ -45,6 +46,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .search-box { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 100px; height: 56px; padding: 0 18px; border-radius: 30px; color: var(--ink); background: #f5f0ff; }
 .search-box input { min-width: 0; width: 100%; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 17px; }
 .search-box input::placeholder { color: #9a8bb6; }
+.search-box input:disabled { cursor: not-allowed; opacity: 1; }
 .header-actions { display: flex; align-items: center; gap: 13px; }
 .icon-button { position: relative; display: grid; place-items: center; width: 43px; height: 46px; border: 0; border-radius: 14px; color: var(--ink); background: transparent; cursor: pointer; }
 .icon-button:hover { background: #f3eaff; }
@@ -71,8 +73,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .promo-wordmark { font-size: clamp(52px, 8vw, 81px); font-style: italic; font-weight: 900; letter-spacing: -5px; line-height: .88; }
 .promo-copy > strong { margin-top: 8px; color: #ffff62; font-size: clamp(17px, 3.2vw, 34px); font-weight: 900; letter-spacing: -1.5px; white-space: nowrap; }
 .promo-copy p { margin: 6px 0 17px; font-size: clamp(13px, 2.2vw, 21px); }
-.promo-copy button { padding: 11px 25px; border: 0; border-radius: 28px; color: #ed08a9; background: white; box-shadow: 0 5px 14px #6d006c42; cursor: pointer; font-size: 18px; font-weight: 800; }
-.promo-copy button span { padding-left: 7px; }
+.promo-copy button, .promo-copy a { padding: 11px 25px; border: 0; border-radius: 28px; color: #ed08a9; background: white; box-shadow: 0 5px 14px #6d006c42; cursor: pointer; font-size: 18px; font-weight: 800; text-decoration: none; }
+.promo-copy button span, .promo-copy a span { padding-left: 7px; }
 .promo-person { position: absolute; z-index: 0; right: 3%; bottom: -26%; width: 39%; height: 123%; border-radius: 50% 50% 0 0; object-fit: cover; object-position: 50% 25%; mix-blend-mode: normal; mask-image: linear-gradient(180deg, #000 75%, transparent 100%); }
 .promo-heart { position: absolute; z-index: -1; color: #fff8; font-size: 64px; transform: rotate(-15deg); }
 .heart-one { top: 5%; right: 39%; }
@@ -122,8 +124,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
 .sponsored-copy { padding-right: 15px; }
 
 .bottom-nav { position: fixed; z-index: 4; right: 0; bottom: 0; left: 0; display: flex; justify-content: center; height: 82px; border-top: 1px solid #e8ddf5; background: #ffffffed; box-shadow: 0 -5px 18px #47216c0b; backdrop-filter: blur(14px); }
-.bottom-nav button { position: relative; display: flex; width: min(18%, 160px); flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-bottom: 4px solid transparent; color: var(--ink); background: transparent; cursor: pointer; }
-.bottom-nav button span { font-size: 14px; font-weight: 700; }
+.bottom-nav button, .bottom-nav .nav-link { position: relative; display: flex; width: min(18%, 160px); flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 0; border-bottom: 4px solid transparent; color: var(--ink); background: transparent; cursor: pointer; text-decoration: none; }
+.bottom-nav button span, .bottom-nav .nav-link span { font-size: 14px; font-weight: 700; }
 .bottom-nav button.active { border-bottom-color: var(--pink); color: var(--pink); }
 .new-badge { position: absolute; top: 4px; right: 12%; padding: 3px 8px; border-radius: 12px; color: white; background: #f22c25; font-size: 11px; font-style: normal; font-weight: 800; }
 
@@ -171,7 +173,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   .promo-wordmark { font-size: clamp(48px, 13vw, 70px); }
   .promo-copy > strong { font-size: clamp(14px, 3.8vw, 24px); letter-spacing: -.8px; }
   .promo-copy p { max-width: 210px; margin: 4px 0 12px; font-size: clamp(11px, 2.8vw, 15px); }
-  .promo-copy button { padding: 9px 17px; font-size: 15px; }
+  .promo-copy button, .promo-copy a { padding: 9px 17px; font-size: 15px; }
   .promo-person { right: -1%; bottom: -12%; width: 39%; height: 108%; }
   .promo-heart { font-size: 45px; }
   .heart-one { right: 35%; }
@@ -205,9 +207,9 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   .sponsored-more { top: 3px; right: 3px; width: 28px; height: 28px; }
   .sponsored-more svg { width: 19px; height: 19px; }
   .bottom-nav { height: 73px; }
-  .bottom-nav button { width: 20%; gap: 3px; }
-  .bottom-nav button svg { width: 25px; height: 25px; }
-  .bottom-nav button span { font-size: 11px; }
+  .bottom-nav button, .bottom-nav .nav-link { width: 20%; gap: 3px; }
+  .bottom-nav button svg, .bottom-nav .nav-link svg { width: 25px; height: 25px; }
+  .bottom-nav button span, .bottom-nav .nav-link span { font-size: 11px; }
   .new-badge { top: 3px; right: 5%; padding: 2px 6px; font-size: 9px; }
 }
 
@@ -226,4 +228,40 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px
   .sponsored-card { gap: 7px; }
   .product-art { flex-basis: 70px; }
   .shop-button { padding: 11px 9px; }
+}
+
+.auth-page { display: grid; min-height: 100vh; place-items: center; padding: 28px 16px; }
+.auth-panel { width: min(100%, 500px); padding: clamp(22px, 5vw, 40px); border: 1px solid #eee6fc; border-radius: 26px; background: #ffffffed; box-shadow: 0 15px 50px #6322a119; }
+.auth-brand { display: inline-flex; flex-direction: column; color: #8b17d7; font-size: 35px; font-weight: 900; letter-spacing: -2px; line-height: 1; text-decoration: none; }
+.auth-brand span { margin-top: 5px; color: var(--ink); font-size: 12px; letter-spacing: 0; }
+.auth-panel h1 { margin: 28px 0 5px; color: var(--ink); font-size: 29px; letter-spacing: -1px; }
+.auth-description { margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.auth-form { display: grid; gap: 14px; }
+.auth-form > label { display: grid; gap: 6px; color: var(--ink); font-size: 14px; font-weight: 700; }
+.auth-form input, .auth-form select, .auth-form textarea { width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid #e4d9f3; border-radius: 11px; color: #21146c; background: white; font-size: 15px; }
+.auth-form textarea { resize: vertical; }
+.auth-form input:disabled { color: #7a7199; background: #f6f2fb; }
+.auth-form .terms-check { display: flex; grid-template-columns: auto 1fr; align-items: center; gap: 9px; font-weight: 500; }
+.terms-check input { width: 17px; min-height: 17px; height: 17px; margin: 0; accent-color: #db0caa; }
+.auth-submit { min-height: 48px; margin-top: 3px; border: 0; border-radius: 13px; color: white; background: linear-gradient(105deg, #ed0ca6, #8b1de1); cursor: pointer; font-weight: 800; }
+.auth-submit:disabled { cursor: wait; opacity: .65; }
+.auth-footer { margin-top: 20px; color: var(--muted); font-size: 14px; text-align: center; }
+.auth-footer a, .auth-options a { color: #7e1bd1; font-weight: 700; text-decoration: none; }
+.auth-footer a:hover, .auth-options a:hover { text-decoration: underline; }
+.auth-error, .auth-success { margin: 0; padding: 11px 12px; border-radius: 10px; font-size: 14px; line-height: 1.45; }
+.auth-error { color: #a31c35; background: #fff0f2; }
+.auth-success { color: #12633f; background: #e9fbf1; }
+.password-control { display: flex; align-items: center; gap: 8px; }
+.password-control input { flex: 1; }
+.password-control button, .text-button { border: 0; color: #7e1bd1; background: transparent; cursor: pointer; font-weight: 700; }
+.auth-options { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+.profile-panel { width: min(100%, 620px); }
+.profile-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.text-button { padding: 9px 12px; border-radius: 10px; background: #f6efff; }
+.eyebrow { margin: 28px 0 -22px; color: #e20c9b; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.profile-status { margin: 0; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 500px) {
+  .auth-panel { padding: 23px 18px; border-radius: 20px; }
+  .auth-options { align-items: flex-start; flex-direction: column; }
 }

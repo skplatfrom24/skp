@@ -1,6 +1,3 @@
-"use client";
-
-import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -105,40 +102,6 @@ const navItems: { label: string; icon: IconName }[] = [
 ];
 
 export default function Home() {
-  const [activeNav, setActiveNav] = useState("Home");
-  const [liked, setLiked] = useState(false);
-  const [search, setSearch] = useState("");
-  const [showComposer, setShowComposer] = useState(false);
-  const [draft, setDraft] = useState("");
-  const [posts, setPosts] = useState(initialPosts);
-  const [notice, setNotice] = useState("");
-  const filteredStories = useMemo(
-    () => stories.filter((story) => story.name.toLowerCase().includes(search.toLowerCase())),
-    [search],
-  );
-
-  function publishPost() {
-    if (!draft.trim()) return;
-    setPosts((current) => [
-      {
-        id: Date.now(),
-        name: "You",
-        time: "Just now",
-        avatar: "photo-1535713875002-d1d0cf377d9d",
-        text: draft.trim(),
-        photos: [],
-        likes: "0",
-        comments: 0,
-        shares: 0,
-      },
-      ...current,
-    ]);
-    setDraft("");
-    setShowComposer(false);
-    setNotice("Post added to this demo feed.");
-    window.setTimeout(() => setNotice(""), 2600);
-  }
-
   return (
     <main className="app-shell">
       <header className="topbar">
@@ -151,28 +114,26 @@ export default function Home() {
           <input
             aria-label="Search creators"
             placeholder="Search..."
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            title="Creator search will be enabled with the persistent feed service."
+            disabled
           />
         </label>
         <div className="header-actions">
-          <button className="icon-button message-button" aria-label="Messages" onClick={() => setNotice("Messenger will be connected in the messaging phase.")}>
+          <button className="icon-button message-button" aria-label="Messages" title="Messaging is not available yet." disabled>
             <Icon name="message" size={27} /><span className="count-dot">3</span>
           </button>
-          <button className="icon-button" aria-label="Notifications" onClick={() => setNotice("You’re all caught up in this demo.")}><Icon name="bell" size={26} /></button>
-          <button className="icon-button" aria-label="Open menu" onClick={() => setNotice("More SKP features are coming in later project stages.")}><Icon name="menu" size={29} /></button>
+          <button className="icon-button" aria-label="Notifications" title="Notifications are not available yet." disabled><Icon name="bell" size={26} /></button>
+          <button className="icon-button" aria-label="Open menu" title="More SKP features are not available yet." disabled><Icon name="menu" size={29} /></button>
         </div>
       </header>
 
-      {notice && <div className="toast" role="status">{notice}<button onClick={() => setNotice("")} aria-label="Dismiss">×</button></div>}
-
       <section className="stories-section" aria-label="Creator stories">
-        <button className="create-story" onClick={() => setShowComposer(true)}>
+        <button className="create-story" title="Post creation will be enabled with the feed service." disabled>
           <span className="create-story-icon"><Icon name="plus" size={44} /></span>
           <strong>Create<br />Post</strong>
         </button>
-        {filteredStories.map((story) => (
-          <button className="story" key={story.name} onClick={() => setNotice(`${story.name}’s story preview is a demo.`)}>
+        {stories.map((story) => (
+          <button className="story" key={story.name} title="Stories are not available yet." disabled>
             <span className="story-ring">
               <Image src={image(story.photo, 240)} alt="" width={240} height={240} unoptimized />
               <span className="level-badge">👑 {story.level}</span>
@@ -181,7 +142,6 @@ export default function Home() {
             <span className="story-score">{story.score}</span>
           </button>
         ))}
-        {filteredStories.length === 0 && <p className="empty-search">No creators found.</p>}
       </section>
 
       <section className="promo-banner" aria-label="SKP community promotion">
@@ -189,7 +149,7 @@ export default function Home() {
           <span className="promo-wordmark">SKP</span>
           <strong>Connect · Share · Grow</strong>
           <p>Be a part of our amazing community!</p>
-          <button onClick={() => setNotice("Registration will be available in the authentication phase.")}>Join Now <span>→</span></button>
+          <Link href="/signup">Join Now <span>→</span></Link>
         </div>
         <Image className="promo-person" src={image("photo-1529139574466-a303027c1d8b", 700)} alt="" width={700} height={900} unoptimized />
         <span className="promo-heart heart-one">♥</span>
@@ -198,7 +158,7 @@ export default function Home() {
       <div className="carousel-dots" aria-label="Banner 1 of 4"><i className="selected" /><i /><i /><i /></div>
 
       <section className="feed" aria-label="Community feed">
-        {posts.map((post) => (
+        {initialPosts.map((post) => (
           <article className="post-card" key={post.id}>
             <div className="post-heading">
               <Image className="post-avatar" src={image(post.avatar, 180)} alt={`${post.name} profile`} width={180} height={180} unoptimized />
@@ -206,7 +166,7 @@ export default function Home() {
                 <strong>{post.name}<span className="verified">✓</span></strong>
                 <span>{post.time} · <Icon name="globe" size={15} /></span>
               </div>
-              <button className="post-more" aria-label="More post options" onClick={() => setNotice("Post options will be available when accounts are connected.")}><Icon name="more" size={25} /></button>
+              <button className="post-more" aria-label="More post options" title="Post options are not available yet." disabled><Icon name="more" size={25} /></button>
             </div>
             <p className="post-text">{post.text}</p>
             {post.photos.length > 0 && (
@@ -219,12 +179,12 @@ export default function Home() {
               </div>
             )}
             <div className="post-actions">
-              <button className={liked ? "liked" : ""} onClick={() => setLiked(!liked)} aria-pressed={liked}>
+              <button title="Reactions are not available yet." disabled>
                 <span className="reaction-icons"><span className="like-circle">👍</span><span className="love-circle">♥</span></span>
-                {liked ? "8.5K + 1" : post.likes}
+                {post.likes}
               </button>
-              <button onClick={() => setNotice("Comments will be saved once the backend is connected.")}><Icon name="comment" size={28} />{post.comments}</button>
-              <button onClick={() => setNotice("Share links are coming in a later stage.")}><Icon name="share" size={29} />{post.shares}</button>
+              <button title="Comments are not available yet." disabled><Icon name="comment" size={28} />{post.comments}</button>
+              <button title="Sharing is not available yet." disabled><Icon name="share" size={29} />{post.shares}</button>
             </div>
           </article>
         ))}
@@ -237,37 +197,23 @@ export default function Home() {
           <strong>Beauty Care Bangladesh <span className="verified">✓</span></strong>
           <p>Glow Naturally, Always Beautiful <span>♥</span></p>
         </div>
-        <button className="shop-button" onClick={() => { setActiveNav("Shopping"); setNotice("Shopping preview selected."); }}>Shop Now <span>→</span></button>
-        <button className="sponsored-more" aria-label="Sponsored options" onClick={() => setNotice("Sponsored content options are coming soon.")}><Icon name="more" size={24} /></button>
+        <button className="shop-button" title="Shopping is not available yet." disabled>Shop Now <span>→</span></button>
+        <button className="sponsored-more" aria-label="Sponsored options" title="Sponsored options are not available yet." disabled><Icon name="more" size={24} /></button>
       </article>
 
       <nav className="bottom-nav" aria-label="Main navigation">
-        {navItems.map((item) => (
-          <button
-            className={activeNav === item.label ? "active" : ""}
-            key={item.label}
-            onClick={() => {
-              setActiveNav(item.label);
-              if (item.label !== "Home") setNotice(`${item.label} preview selected. Full feature is not connected yet.`);
-            }}
-          >
+        {navItems.map((item) => item.label === "Profile" ? (
+          <Link className="nav-link" href="/profile" key={item.label}>
+            <Icon name={item.icon} size={29} /><span>{item.label}</span>
+          </Link>
+        ) : (
+          <button className={item.label === "Home" ? "active" : ""} key={item.label} disabled={item.label !== "Home"} title={item.label === "Home" ? "Home" : `${item.label} is not available yet.`}>
             <Icon name={item.icon} size={29} />
             <span>{item.label}</span>
             {item.label === "Reels" && <i className="new-badge">new</i>}
           </button>
         ))}
       </nav>
-
-      {showComposer && (
-        <div className="modal-backdrop" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setShowComposer(false); }}>
-          <section className="composer" role="dialog" aria-modal="true" aria-labelledby="composer-title">
-            <div className="composer-heading"><h2 id="composer-title">Create a post</h2><button onClick={() => setShowComposer(false)} aria-label="Close">×</button></div>
-            <textarea autoFocus placeholder="What would you like to share?" value={draft} onChange={(event) => setDraft(event.target.value)} />
-            <p>Demo only — posts are not saved to a database yet.</p>
-            <button className="publish-button" disabled={!draft.trim()} onClick={publishPost}>Publish</button>
-          </section>
-        </div>
-      )}
     </main>
   );
 }
